@@ -123,7 +123,6 @@ def main():
     java_tex = os.path.join(ROOT, "packs/java/assets/customweapons/textures/item")
     os.makedirs(java_tex, exist_ok=True)
     icon.save(os.path.join(java_tex, "netherite_spear.png"))
-    hand.save(os.path.join(java_tex, "netherite_spear_in_hand.png"))
 
     bed_tex = os.path.join(ROOT, "packs/bedrock/textures/items")
     os.makedirs(bed_tex, exist_ok=True)

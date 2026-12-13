@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "CustomWeapons",
-    "description": "Texturen fuer CustomWeapons",
+    "description": "Texturen und 3D-Modelle fuer CustomWeapons",
     "uuid": "ccfed072-9653-5ea7-95c5-e39942f0af8a",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "b10e6bfe-1be6-5f09-9c18-704861dd115f",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     }

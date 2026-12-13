@@ -1,0 +1,199 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.customweapons_netherite_spear.thirdperson_main_hand": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            13,
+            -3
+          ]
+        },
+        "spear_x": {
+          "rotation": [
+            -5,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2,
+            2
+          ],
+          "scale": [
+            1.7,
+            1.7,
+            1.7
+          ]
+        },
+        "spear_y": {
+          "rotation": [
+            0,
+            -270,
+            0
+          ]
+        },
+        "spear_z": {
+          "rotation": [
+            0,
+            0,
+            -40
+          ]
+        }
+      }
+    },
+    "animation.customweapons_netherite_spear.thirdperson_off_hand": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            13,
+            -3
+          ]
+        },
+        "spear_x": {
+          "rotation": [
+            -5,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2,
+            2
+          ],
+          "scale": [
+            1.7,
+            1.7,
+            1.7
+          ]
+        },
+        "spear_y": {
+          "rotation": [
+            0,
+            270,
+            0
+          ]
+        },
+        "spear_z": {
+          "rotation": [
+            0,
+            0,
+            40
+          ]
+        }
+      }
+    },
+    "animation.customweapons_netherite_spear.firstperson_main_hand": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            90,
+            60,
+            -40
+          ],
+          "position": [
+            4,
+            10,
+            4
+          ],
+          "scale": 1.5
+        },
+        "spear_x": {
+          "rotation": [
+            20,
+            0,
+            0
+          ],
+          "position": [
+            -3.13,
+            2.0,
+            -0.13
+          ],
+          "scale": [
+            1.36,
+            1.36,
+            1.36
+          ]
+        },
+        "spear_y": {
+          "rotation": [
+            0,
+            -90,
+            0
+          ]
+        },
+        "spear_z": {
+          "rotation": [
+            0,
+            0,
+            -35
+          ]
+        }
+      }
+    },
+    "animation.customweapons_netherite_spear.firstperson_off_hand": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            90,
+            60,
+            -40
+          ],
+          "position": [
+            4,
+            10,
+            4
+          ],
+          "scale": 1.5
+        },
+        "spear_x": {
+          "rotation": [
+            20,
+            0,
+            0
+          ],
+          "position": [
+            3.13,
+            2.0,
+            -0.13
+          ],
+          "scale": [
+            1.36,
+            1.36,
+            1.36
+          ]
+        },
+        "spear_y": {
+          "rotation": [
+            0,
+            90,
+            0
+          ]
+        },
+        "spear_z": {
+          "rotation": [
+            0,
+            0,
+            35
+          ]
+        }
+      }
+    }
+  }
+}

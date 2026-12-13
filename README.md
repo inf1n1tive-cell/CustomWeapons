@@ -22,6 +22,7 @@ Das Plugin erledigt beim Start automatisch:
 
 ### Schattenspeer (`netherite_spear`)
 - Netherite-Speer mit **Lunge V**
+- **3D-Modell** in der Hand (Java und Bedrock), im Inventar als Pixel-Icon
 - **Schleichen + Lunge** -> echte Unsichtbarkeit (auch Ruestung und Items unsichtbar)
   und Lagerfeuer-Rauchwolken fliegen in Dash-Richtung
 - Cooldown, Dauer und Partikel in `config.yml` einstellbar
@@ -45,3 +46,5 @@ Alternative: `mode: self-host` mit freiem Port.
 
 JDK 25 + Gradle 9.1: `gradle build` -> `build/libs/CustomWeapons.jar`
 Texturen neu erzeugen: `python3 tools/make_textures.py`
+3D-Modell (Java + Bedrock) neu erzeugen: `python3 tools/make_3d_model.py`
+Vorschau rendern: `python3 tools/preview_3d.py vorschau.png`

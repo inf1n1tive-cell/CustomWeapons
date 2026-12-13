@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "customweapons",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "customweapons_netherite_spear": {
+      "textures": [
+        "textures/items/customweapons_netherite_spear"
+      ]
+    }
+  }
+}

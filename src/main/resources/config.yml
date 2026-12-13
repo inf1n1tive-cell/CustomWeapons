@@ -1,0 +1,71 @@
+# ============================================================
+#  CustomWeapons - Konfiguration
+#  Farben/Formatierung im MiniMessage-Format: <red>, <dark_purple>, <bold> ...
+#  Nach Aenderungen: /cw reload
+# ============================================================
+
+# ---------- Resource Pack (Texturen fuer JAVA-Spieler) ----------
+# Bedrock-Spieler bekommen ihr Pack automatisch ueber Geyser.
+resource-pack:
+  # url       = Pack von einer Download-Adresse (Standard: GitHub-Release)
+  # self-host = das Plugin stellt das Pack selbst bereit (braucht einen freien Port)
+  # none      = kein Pack senden
+  mode: url
+  url: "https://github.com/inf1n1tive-cell/CustomWeapons/releases/latest/download/CustomWeapons-JavaPack.zip"
+  # true = Spieler muessen das Pack annehmen, sonst werden sie gekickt
+  required: false
+  prompt: "<gray>Dieses Pack enthaelt die Texturen fuer die <dark_purple>Custom Waffen</dark_purple>."
+  self-host:
+    port: 8123
+    # Oeffentliche IP oder Domain deines Servers (ohne Port)
+    public-address: ""
+
+# ---------- Geyser (Texturen fuer BEDROCK-Spieler) ----------
+geyser:
+  # Kopiert Bedrock-Pack + Mapping beim Start automatisch in den Geyser-Ordner
+  auto-install: true
+  # Name des Geyser-Ordners in /plugins
+  folder: "Geyser-Spigot"
+
+# ---------- Netherite-Speer ----------
+netherite-spear:
+  name: "<!italic><gradient:#5b2a86:#a46bd6>Schattenspeer</gradient>"
+  lore:
+    - "<!italic><gray>Ein Speer, geschmiedet aus Netherit und Rauch."
+    - ""
+    - "<!italic><dark_purple>Faehigkeit: Schattensprung"
+    - "<!italic><gray>Schleichen + Lunge = echte Unsichtbarkeit"
+  lunge-level: 5
+
+  ability:
+    # Muss man schleichen, damit die Faehigkeit ausloest?
+    require-sneak: true
+    cooldown-seconds: 12
+    invisibility-seconds: 6
+    # Unsichtbarkeit endet, wenn man selbst zuschlaegt
+    break-on-attack: false
+    # Ab welcher Geschwindigkeit ein Lunge erkannt wird
+    detect-speed: 0.35
+    # Falls kein Vanilla-Lunge erkannt wird (z.B. kein Hunger), dasht das Plugin selbst
+    fallback-dash: true
+    fallback-strength: 1.6
+
+  particles:
+    # Wie viele Ticks lang Rauch hinter dir herfliegt (20 Ticks = 1 Sekunde)
+    trail-ticks: 14
+    per-tick: 7
+    # Geschwindigkeit der Rauchwolken in Dash-Richtung
+    speed: 0.18
+    spread: 0.3
+    burst: 25
+
+messages:
+  prefix: "<dark_gray>[<dark_purple>CW</dark_purple>]</dark_gray> "
+  cooldown: "<red>Schattensprung bereit in <white><seconds>s</white>"
+  activated: "<dark_purple>Du verschmilzt mit den Schatten..."
+  ended: "<gray>Du bist wieder sichtbar."
+  given: "<gray>Du hast <white><player></white> <white><weapon></white> gegeben."
+  received: "<gray>Du hast <white><weapon></white> erhalten."
+  reloaded: "<green>Config neu geladen."
+  unknown-weapon: "<red>Unbekannte Waffe. Verfuegbar: <white><list></white>"
+  player-not-found: "<red>Spieler nicht gefunden."

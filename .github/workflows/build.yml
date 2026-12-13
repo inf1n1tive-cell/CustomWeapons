@@ -1,0 +1,49 @@
+name: Build Plugin
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.1.0'
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: Upload (Actions-Artefakt)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomWeapons
+          path: |
+            build/libs/CustomWeapons.jar
+            build/packs/*
+
+      - name: Release erstellen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: CustomWeapons Build ${{ github.run_number }}
+          make_latest: true
+          body: |
+            **Download:** `CustomWeapons.jar` herunterladen und in den `plugins`-Ordner legen, Server neu starten.
+            Die anderen Dateien sind schon in der Jar enthalten (nur zur Info).
+          files: |
+            build/libs/CustomWeapons.jar
+            build/packs/CustomWeapons-JavaPack.zip
+            build/packs/CustomWeapons-Bedrock.mcpack

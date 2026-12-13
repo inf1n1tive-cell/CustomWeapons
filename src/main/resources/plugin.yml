@@ -1,0 +1,19 @@
+name: CustomWeapons
+version: '${version}'
+main: de.customweapons.CustomWeaponsPlugin
+api-version: '26.1'
+description: Custom Waffen mit eigenen Texturen fuer Java und Bedrock (Geyser)
+loadbefore: [Geyser-Spigot, floodgate]
+commands:
+  customweapons:
+    description: Custom Waffen geben oder Config neu laden
+    usage: /customweapons give <spieler> [waffe] | /customweapons reload
+    aliases: [cw]
+    permission: customweapons.admin
+permissions:
+  customweapons.admin:
+    description: Darf Waffen geben und die Config neu laden
+    default: op
+  customweapons.use:
+    description: Darf die Faehigkeiten der Waffen benutzen
+    default: true

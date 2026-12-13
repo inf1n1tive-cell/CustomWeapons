@@ -7,13 +7,15 @@ loadbefore: [Geyser-Spigot, floodgate]
 commands:
   customweapons:
     description: Custom Waffen geben oder Config neu laden
-    usage: /customweapons give <spieler> [waffe] | /customweapons reload
+    usage: /customweapons give <spieler> [waffe] | /customweapons reload | /customweapons debug
     aliases: [cw]
-    permission: customweapons.admin
 permissions:
   customweapons.admin:
     description: Darf Waffen geben und die Config neu laden
     default: op
   customweapons.use:
     description: Darf die Faehigkeiten der Waffen benutzen
+    default: true
+  customweapons.debug:
+    description: Darf /cw debug benutzen (zeigt im Chat, was erkannt wird)
     default: true

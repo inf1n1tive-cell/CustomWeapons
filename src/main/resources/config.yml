@@ -4,6 +4,9 @@
 #  Nach Aenderungen: /cw reload
 # ============================================================
 
+# Nicht aendern - wird fuer automatische Config-Updates gebraucht
+config-version: 2
+
 # ---------- Resource Pack (Texturen fuer JAVA-Spieler) ----------
 # Bedrock-Spieler bekommen ihr Pack automatisch ueber Geyser.
 resource-pack:
@@ -44,20 +47,27 @@ netherite-spear:
     invisibility-seconds: 6
     # Unsichtbarkeit endet, wenn man selbst zuschlaegt
     break-on-attack: false
-    # Ab welcher Geschwindigkeit ein Lunge erkannt wird
+    # Ab welcher Geschwindigkeit (Bloecke pro Tick) ein Lunge erkannt wird
     detect-speed: 0.35
+    # Stoss ohne vorheriges Angriffs-Signal (seltene Paket-Reihenfolge) muss staerker sein
+    detect-speed-without-signal: 0.7
+    # So viele Ticks nach dem Angriff wird auf den Lunge gewartet
+    lunge-window-ticks: 4
+    # Attribute Swapping: Speer zaehlt noch so viele Ticks nach dem Slot-Wechsel als "in der Hand"
+    swap-window-ticks: 3
     # Falls kein Vanilla-Lunge erkannt wird (z.B. kein Hunger), dasht das Plugin selbst
     fallback-dash: true
     fallback-strength: 1.6
 
   particles:
-    # Wie viele Ticks lang Rauch hinter dir herfliegt (20 Ticks = 1 Sekunde)
-    trail-ticks: 14
-    per-tick: 7
+    # Wie viele Ticks lang Rauch mit dir mitfliegt (20 Ticks = 1 Sekunde)
+    trail-ticks: 16
+    per-tick: 8
     # Geschwindigkeit der Rauchwolken in Dash-Richtung
-    speed: 0.18
-    spread: 0.3
-    burst: 25
+    speed: 0.3
+    spread: 0.35
+    # Rauchwolke am Startpunkt
+    burst: 30
 
 messages:
   prefix: "<dark_gray>[<dark_purple>CW</dark_purple>]</dark_gray> "
@@ -69,3 +79,6 @@ messages:
   reloaded: "<green>Config neu geladen."
   unknown-weapon: "<red>Unbekannte Waffe. Verfuegbar: <white><list></white>"
   player-not-found: "<red>Spieler nicht gefunden."
+  no-permission: "<red>Dafuer hast du keine Rechte."
+  debug-on: "<yellow>Debug an: Du siehst jetzt im Chat, was der Speer erkennt. Nochmal /cw debug = aus."
+  debug-off: "<gray>Debug aus."

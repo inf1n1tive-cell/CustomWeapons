@@ -21,10 +21,12 @@ Das Plugin erledigt beim Start automatisch:
 ## Waffen
 
 ### Schattenspeer (`netherite_spear`)
-- Netherite-Speer mit **Lunge V**
-- **3D-Modell** in der Hand (Java und Bedrock), im Inventar als Pixel-Icon
+- Netherite-Speer mit **Lunge V**, **unzerstoerbar** (alte Speere werden automatisch aktualisiert)
+- **3D-Modell** in der Hand (Java und Bedrock), gleiche Haltung wie der Vanilla-Speer; im Inventar als Pixel-Icon
 - **Schleichen + Lunge** -> echte Unsichtbarkeit (auch Ruestung und Items unsichtbar)
   und Lagerfeuer-Rauchwolken fliegen in Dash-Richtung
+- Funktioniert auch mit **Attribute Swapping** (Slot-Wechsel auf den Speer im selben Tick)
+- Hinweis: Die eigene Ruestung sieht man in F5 selbst immer - versteckt wird sie fuer alle anderen Spieler
 - Cooldown, Dauer und Partikel in `config.yml` einstellbar
 
 ## Befehle
@@ -33,8 +35,9 @@ Das Plugin erledigt beim Start automatisch:
 |---|---|
 | `/cw give <spieler> [waffe]` | Waffe geben |
 | `/cw reload` | Config neu laden |
+| `/cw debug` | Zeigt im Chat, was der Speer erkennt (Angriff, Lunge, Aktivierung) |
 
-Permission: `customweapons.admin` (OP), `customweapons.use` (alle).
+Permissions: `customweapons.admin` (OP), `customweapons.use` (alle), `customweapons.debug` (alle).
 
 ## Java-Texturen
 

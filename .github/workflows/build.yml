@@ -24,7 +24,25 @@ jobs:
           gradle-version: '9.1.0'
 
       - name: Build
-        run: gradle build --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle build --no-daemon 2>&1 | tee build.log
+
+      # Bei einem Fehler das Log in den Branch "build-log" legen, damit man es ohne Login lesen kann
+      - name: Build-Log speichern (nur bei Fehler)
+        if: failure()
+        shell: bash
+        run: |
+          cp build.log /tmp/build.log || echo "kein Log" > /tmp/build.log
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan build-log
+          git rm -rf --cached . > /dev/null 2>&1 || true
+          cp /tmp/build.log build.log
+          git add -f build.log
+          git commit -m "Build-Log ${{ github.run_number }}"
+          git push -f origin build-log
 
       - name: Upload (Actions-Artefakt)
         uses: actions/upload-artifact@v4

@@ -8,12 +8,13 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Schattenspeer: Netherite-Speer mit Lunge V und eigenem Modell. */
+/** Schattenspeer: Netherite-Speer mit Lunge V, unzerstoerbar, mit eigenem Modell. */
 public final class NetheriteSpear {
 
     public static final String ID = "netherite_spear";
@@ -54,10 +55,39 @@ public final class NetheriteSpear {
                 plugin.getLogger().warning("Verzauberung minecraft:lunge nicht gefunden.");
             }
 
+            // Unendliche Haltbarkeit
+            meta.setUnbreakable(true);
             // Verweist auf assets/customweapons/items/netherite_spear.json im Resource Pack
             meta.setItemModel(model);
             meta.getPersistentDataContainer().set(registry.weaponKey(), PersistentDataType.STRING, ID);
         });
         return item;
+    }
+
+    /**
+     * Bringt einen schon vorhandenen Speer auf den neuesten Stand
+     * (z.B. Speere von vor dem Update: unzerstoerbar machen, Haltbarkeit reparieren).
+     * Name, Lore und Verzauberungen bleiben unangetastet.
+     *
+     * @return true, wenn das Item veraendert wurde
+     */
+    public boolean upgrade(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return false;
+        boolean changed = false;
+        if (!meta.isUnbreakable()) {
+            meta.setUnbreakable(true);
+            changed = true;
+        }
+        if (meta instanceof org.bukkit.inventory.meta.Damageable dmg && dmg.hasDamage()) {
+            dmg.setDamage(0);
+            changed = true;
+        }
+        if (!meta.hasItemModel() || !model.equals(meta.getItemModel())) {
+            meta.setItemModel(model);
+            changed = true;
+        }
+        if (changed) item.setItemMeta(meta);
+        return changed;
     }
 }
